@@ -11,7 +11,7 @@
   <meta property="og:title" content="PT ROBOTICS • หุ่นยนต์กู้ภัยระดับสูง SPT010">
   <meta property="og:image" content="https://esneb.github.io/assembly/cover.jpg?v=SPT010-2">
   <meta property="og:description" content="สำรวจหุ่นยนต์กู้ภัยแบบ 3D และเลือกดูชิ้นส่วนแบบใกล้ ๆ">
-  <link rel="stylesheet" href="showroom.css?v=36">
+  <link rel="stylesheet" href="showroom.css?v=42">
   <link rel="stylesheet" href="catalog.css?v=36">
 </head>
 <body>
@@ -113,12 +113,12 @@
   <aside id="arena-hud" class="arena-hud" aria-label="แผงควบคุมจำลองสนามกู้ภัย สพฐ.">
     <div class="hud-head">
       <span class="hud-badge">PT ATOM VX</span>
-      <span id="hud-status">WAIT SWA / SWB</span>
+      <span class="ir-read">IR <b id="ir-range">—</b></span><span id="hud-status">READY</span>
     </div>
 
     <div class="hud-grid">
       <div class="hud-cell">
-        <small>LINE SENSOR (4 CH)</small>
+        <small>LINE · 4 CH</small>
         <div class="ls-dots">
           <i id="ls-0"></i><i id="ls-1"></i><i id="ls-2"></i><i id="ls-3"></i>
         </div>
@@ -145,9 +145,12 @@
     <div class="hud-actions">
       <button id="btn-swa" class="hud-sw" type="button" aria-pressed="false" aria-label="Mode A (Left-Hand)" title="A · Mode 0 (Left-Hand)">A</button>
       <button id="btn-swb" class="hud-sw" type="button" aria-pressed="false" aria-label="Mode B (Right-Hand)" title="B · Mode 1 (Right-Hand)">B</button>
-      <button id="arena-stop" class="hud-icon hud-pause" type="button" aria-pressed="false" aria-label="พัก/เล่นต่อ" title="Pause / Resume">
+      <button id="arena-pause" class="hud-icon hud-pause" type="button" aria-pressed="false" aria-label="พัก/เล่นต่อ" title="Pause / Resume">
         <svg class="icon-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/></svg>
         <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button id="arena-stop" class="hud-icon" type="button" aria-label="STOP" title="Stop">
+        <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></svg>
       </button>
       <button id="arena-reset" class="hud-icon" type="button" aria-label="รีเซ็ตกลับจุด START" title="Reset (R)">
         <svg viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 0 6M4 3v6h6"/></svg>
@@ -268,6 +271,6 @@
 
 <script src="products.js?v=17"></script>
 <script src="catalog.js?v=17"></script>
-<script src="viewer.js?v=38"></script>
+<script src="viewer.js?v=42"></script>
 </body>
 </html>

@@ -555,7 +555,7 @@ main.arena-on:not(.inspecting):not(.wide) .arena-hud{opacity:1;transform:transla
 .cube-dots .c-b{background:#2563eb}
 .cube-dots .c-y{background:#eab308}
 
-.hud-actions{display:grid;grid-template-columns:1fr 1fr 44px 44px;gap:7px}
+.hud-actions{display:grid;grid-template-columns:1fr 1fr repeat(3,44px);gap:5px}
 .hud-sw{
   min-height:42px;
   border-radius:11px;
@@ -684,3 +684,8 @@ main.wide .topbar,main.wide .hero,main.wide .inspector,main.wide .part-rail{opac
   .pin-dot::after{animation:none}
   *{transition-duration:.01ms !important}
 }
+
+#arena-stop{color:#d72a38;background:#ff425412;border-color:#e5485544}
+#arena-stop:hover{background:#d72a38;color:white}
+
+.ir-read{font:600 11px monospace;white-space:nowrap}.ir-read b.detect{color:#e85717}.hud-head #hud-status{min-width:0;flex:1}.hud-head .hud-badge{white-space:nowrap}
