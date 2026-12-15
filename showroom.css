@@ -555,44 +555,34 @@ main.arena-on:not(.inspecting):not(.wide) .arena-hud{opacity:1;transform:transla
 .cube-dots .c-b{background:#2563eb}
 .cube-dots .c-y{background:#eab308}
 
-.hud-actions{display:flex;gap:6px;margin-bottom:12px}
-.hud-primary{
+.hud-actions{display:flex;gap:7px}
+.hud-sw{
   flex:1;
-  min-height:36px;
-  border-radius:10px;
-  background:var(--ink);
-  color:var(--bg);
-  font-size:13px;
-  font-weight:600;
-}
-.hud-primary[aria-pressed=true]{background:#dc2626;color:#fff}
-.hud-btn{
-  padding:0 11px;
-  min-height:36px;
-  border-radius:10px;
+  min-height:42px;
+  border-radius:11px;
   border:1px solid var(--border-strong);
   background:var(--glass-strong);
   color:var(--ink);
-  font-size:12.5px;
+  flex-direction:column;
+  gap:1px;
+  padding:4px 8px;
+}
+.hud-sw b{font:700 13px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace}
+.hud-sw small{font-size:10.5px;line-height:1;color:var(--muted)}
+.hud-sw:hover{border-color:var(--accent);color:var(--accent)}
+.hud-sw[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.hud-sw[aria-pressed=true] small{color:var(--bg);opacity:.72}
+.hud-btn{
+  padding:0 13px;
+  min-height:42px;
+  border-radius:11px;
+  border:1px solid var(--border-strong);
+  background:var(--glass-strong);
+  color:var(--ink);
+  font-size:13px;
   font-weight:500;
 }
 .hud-btn:hover{border-color:var(--accent);color:var(--accent)}
-
-.dpad-row{display:flex;align-items:center;gap:12px;padding-top:10px;border-top:1px solid var(--border)}
-.dpad{display:flex;align-items:center;gap:4px}
-.dpad-mid{display:flex;flex-direction:column;gap:4px}
-.dpad button{
-  width:32px;min-height:32px;
-  border-radius:9px;
-  border:1px solid var(--border-strong);
-  background:var(--glass-strong);
-  color:var(--ink);
-  font-size:11px;
-  touch-action:none;
-}
-.dpad button:active{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(.94)}
-.dpad-hint{font-size:11.5px;line-height:1.45;color:var(--muted)}
-.dpad-hint b{color:var(--ink)}
 
 /* Toast Notification */
 #toast{
@@ -666,9 +656,6 @@ main.wide .topbar,main.wide .hero,main.wide .inspector,main.wide .part-rail{opac
   main.arena-on:not(.inspecting):not(.wide) .arena-hud{transform:translate(-50%,0)}
   .hud-grid{gap:6px;margin-bottom:9px}
   .hud-cell{padding:6px 9px}
-  .dpad-hint{display:none}
-  .dpad-row{justify-content:center;padding-top:8px}
-  .dpad button{width:40px;min-height:36px}
   .insp-top{margin-bottom:6px}
   .insp-track{margin-bottom:9px}
   #insp-title{font-size:16.5px;margin-bottom:2px}

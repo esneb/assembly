@@ -11,8 +11,8 @@
   <meta property="og:title" content="PT ROBOTICS • หุ่นยนต์กู้ภัยระดับสูง SPT010">
   <meta property="og:image" content="https://esneb.github.io/assembly/cover.jpg?v=SPT010-2">
   <meta property="og:description" content="สำรวจหุ่นยนต์กู้ภัยแบบ 3D และเลือกดูชิ้นส่วนแบบใกล้ ๆ">
-  <link rel="stylesheet" href="showroom.css?v=17">
-  <link rel="stylesheet" href="catalog.css?v=17">
+  <link rel="stylesheet" href="showroom.css?v=31">
+  <link rel="stylesheet" href="catalog.css?v=31">
 </head>
 <body>
 <main>
@@ -109,11 +109,11 @@
     </div>
   </aside>
 
-  <!-- Arena Telemetry HUD & Drive Simulator (visible only when Arena Mode is active) -->
+  <!-- Arena Telemetry HUD (Real SWA/SWB Mode 0 & Mode 1 matching PT_ROBOTICS_HIGH_2026.ino) -->
   <aside id="arena-hud" class="arena-hud" aria-label="แผงควบคุมจำลองสนามกู้ภัย สพฐ.">
     <div class="hud-head">
-      <span class="hud-badge">OBEC ARENA SIM</span>
-      <span id="hud-status">DRIVE MODE (WASD)</span>
+      <span class="hud-badge">PT ATOM VX</span>
+      <span id="hud-status">WAIT SWA / SWB</span>
     </div>
 
     <div class="hud-grid">
@@ -125,7 +125,7 @@
       </div>
       <div class="hud-cell">
         <small>TCS34725 RGB</small>
-        <div class="rgb-read"><i id="hud-rgb-dot"></i><b id="hud-rgb-txt">GREEN ZONE</b></div>
+        <div class="rgb-read"><i id="hud-rgb-dot"></i><b id="hud-rgb-txt">WHITE FLOOR</b></div>
       </div>
       <div class="hud-cell">
         <small>IMU PITCH</small>
@@ -143,21 +143,13 @@
     </div>
 
     <div class="hud-actions">
-      <button id="arena-auto" class="hud-primary" type="button" aria-pressed="false">▶ Auto Mission</button>
-      <button id="arena-drop" class="hud-btn" type="button" title="ปล่อยลูกบาศก์ (Space)">Drop</button>
-      <button id="arena-reset" class="hud-btn" type="button" title="รีเซ็ตตำแหน่ง (R)">Reset</button>
-    </div>
-
-    <div class="dpad-row">
-      <div class="dpad" aria-label="ปุ่มขับหุ่นยนต์">
-        <button id="dp-l" type="button" aria-label="เลี้ยวซ้าย">◀</button>
-        <div class="dpad-mid">
-          <button id="dp-f" type="button" aria-label="เดินหน้า">▲</button>
-          <button id="dp-b" type="button" aria-label="ถอยหลัง">▼</button>
-        </div>
-        <button id="dp-r" type="button" aria-label="เลี้ยวขวา">▶</button>
-      </div>
-      <small class="dpad-hint">กด <b>W A S D</b> ขับข้ามสะพาน/ตะเกียบ • <b>Space</b> ปล่อยลูกบาศก์</small>
+      <button id="btn-swa" class="hud-sw" type="button" aria-pressed="false" title="Mode 0: กฎมือซ้าย (Step 1: spin -90°)">
+        <b>SWA</b><small>Mode 0</small>
+      </button>
+      <button id="btn-swb" class="hud-sw" type="button" aria-pressed="false" title="Mode 1: กฎมือขวา (Step 1: spin +90°)">
+        <b>SWB</b><small>Mode 1</small>
+      </button>
+      <button id="arena-reset" class="hud-btn" type="button" title="รีเซ็ตหุ่นกลับจุด START (R)">Reset</button>
     </div>
   </aside>
 
@@ -274,6 +266,6 @@
 
 <script src="products.js?v=17"></script>
 <script src="catalog.js?v=17"></script>
-<script src="viewer.js?v=30"></script>
+<script src="viewer.js?v=31"></script>
 </body>
 </html>
