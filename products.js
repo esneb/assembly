@@ -6,7 +6,7 @@ window.catalog = [
     level: "ระดับสูง",
     competition: "การแข่งขันหุ่นยนต์ สพฐ.",
     model: "robot.bin?v=vx3",
-    cover: "cover.jpg?v=SPT010",
+    cover: "cover.jpg?v=SPT010-2",
     shortTitle: "หุ่นยนต์กู้ภัย",
     lineLights: [[-64.83,6.56,51.29],[-28.23,6.56,72.24],[28.35,6.56,72.24],[64.83,6.56,51.17]],
     tour: [
