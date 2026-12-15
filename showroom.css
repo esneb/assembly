@@ -46,6 +46,8 @@ html,body{
   font:16px/1.55 Kanit,system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
+  overscroll-behavior:none;
+  overflow:hidden;
 }
 
 main{
@@ -56,6 +58,10 @@ main{
   overflow:hidden;
   background:var(--stage-bg);
   transition:background .45s var(--ease);
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  touch-action:none;
 }
 
 /* Full-Bleed 100% Spatial 3D Canvas */
@@ -322,8 +328,9 @@ main.inspecting .inspector{opacity:1;transform:translateY(-50%) scale(1);pointer
   max-width:calc(100vw - 24px);
 }
 
-/* Segmented Component Rail */
+/* Segmented Component Rail with iOS Spring Sliding Pill */
 .part-rail{
+  position:relative;
   display:flex;
   align-items:center;
   gap:4px;
@@ -338,8 +345,23 @@ main.inspecting .inspector{opacity:1;transform:translateY(-50%) scale(1);pointer
   scrollbar-width:none;
 }
 .part-rail::-webkit-scrollbar{display:none}
+.rail-pill{
+  position:absolute;
+  top:4px;
+  left:0;
+  height:36px;
+  border-radius:999px;
+  background:var(--ink);
+  box-shadow:0 4px 14px rgba(15,23,42,.18);
+  pointer-events:none;
+  z-index:0;
+  opacity:0;
+  transition:transform .42s cubic-bezier(.34,1.25,.64,1),width .38s cubic-bezier(.34,1.25,.64,1),opacity .2s;
+}
 #tour{display:flex;align-items:center;gap:4px}
 .part-rail button{
+  position:relative;
+  z-index:1;
   padding:0 15px;
   min-height:36px;
   border-radius:999px;
@@ -348,12 +370,31 @@ main.inspecting .inspector{opacity:1;transform:translateY(-50%) scale(1);pointer
   color:var(--ink-2);
   white-space:nowrap;
 }
-.part-rail button:hover{color:var(--ink);background:rgba(128,128,128,.08)}
-.part-rail button[aria-pressed=true]{
-  background:var(--ink);
-  color:var(--bg);
-  box-shadow:0 4px 14px rgba(15,23,42,.18);
+.part-rail button:hover{color:var(--ink)}
+.part-rail button[aria-pressed=true]{color:var(--bg)}
+
+/* Auto Tour Play/Pause icon state */
+#auto-tour .icon-pause{display:none}
+#auto-tour[aria-pressed=true] .icon-play{display:none}
+#auto-tour[aria-pressed=true] .icon-pause{display:block}
+
+/* 3D CAD Engineering Dimension Badges */
+#dims{position:absolute;inset:0;pointer-events:none;z-index:5}
+.dim-tag{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  padding:4px 10px;
+  border-radius:999px;
+  border:1px solid var(--accent-ring);
+  background:var(--glass-strong);
+  backdrop-filter:blur(12px);
+  color:var(--accent);
+  font:700 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.6px;
+  white-space:nowrap;
+  box-shadow:var(--shadow);
 }
+.dim-tag[hidden]{display:none}
 
 /* Compact 3D Tool Capsule */
 .tools{
@@ -484,14 +525,12 @@ main.wide .topbar,main.wide .hero,main.wide .inspector,main.wide .part-rail{opac
 }
 
 @media(max-width:860px){
-  /* Keep 3D stage framed cleanly above mobile hero / inspector & bottom dock */
-  #stage{bottom:185px;transition:bottom .35s var(--ease)}
-  main.inspecting #stage{bottom:278px}
-  main.wide #stage{bottom:70px}
+  /* Keep 100% of screen touch-rotatable; camera offset frames robot cleanly above hero/inspector */
+  #stage{inset:0}
 
   .hero{
     top:auto;
-    bottom:124px;
+    bottom:128px;
     left:var(--pad);
     right:var(--pad);
     max-width:none;
@@ -508,33 +547,39 @@ main.wide .topbar,main.wide .hero,main.wide .inspector,main.wide .part-rail{opac
 
   .inspector{
     top:auto;
-    bottom:120px;
+    bottom:124px;
     left:50%;
     transform:translate(-50%,12px);
     width:min(420px,calc(100vw - 24px));
-    padding:13px 16px;
+    padding:12px 15px;
     border-radius:18px;
   }
   main.inspecting .inspector{transform:translate(-50%,0)}
-  .insp-top{margin-bottom:7px}
-  .insp-track{margin-bottom:10px}
-  #insp-title{font-size:17px;margin-bottom:3px}
+  .insp-top{margin-bottom:6px}
+  .insp-track{margin-bottom:9px}
+  #insp-title{font-size:16.5px;margin-bottom:2px}
   #insp-desc{font-size:13px;line-height:1.45}
-  .insp-led{margin-top:10px;min-height:34px;font-size:13px}
-  .insp-foot{margin-top:10px;padding-top:9px}
+  .insp-led{margin-top:9px;min-height:36px;font-size:13px}
+  .insp-foot{margin-top:9px;padding-top:8px}
 
   .part-rail{
     padding:4px 12px;
-    -webkit-mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent);
-    mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent);
+    touch-action:pan-x;
+    -webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent);
+    mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent);
   }
+  .rail-pill{display:none}
+  .part-rail button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 
-  .ring{left:50%;top:40%;width:min(78vw,46vh)}
   .brand span:not(.slashes){display:none}
   .brand-pill{padding:5px 8px 5px 12px}
   .spec-pill{padding:0 14px;font-size:13px;min-height:38px}
   .icon-pill{width:38px;height:38px}
-  #snap{display:none}
+  .tools{padding:4px 6px;gap:4px}
+  .tools button{width:40px;min-height:40px;flex:none}
+  .tools .sep{display:none}
+  #snap,#out,#in,#percent,#dims-toggle,#pins-toggle{display:none}
 }
 
 @media(prefers-reduced-motion:reduce){
