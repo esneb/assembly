@@ -575,7 +575,10 @@ main.arena-on:not(.inspecting):not(.wide) .arena-hud{opacity:1;transform:transla
   color:var(--ink-2);
 }
 .hud-icon:hover{border-color:var(--accent);color:var(--accent)}
-.hud-stop:hover{border-color:#dc2626;background:rgba(220,38,38,.12);color:#dc2626}
+.hud-pause .icon-play{display:none}
+.hud-pause[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.hud-pause[aria-pressed=true] .icon-pause{display:none}
+.hud-pause[aria-pressed=true] .icon-play{display:block}
 
 /* Toast Notification */
 #toast{
