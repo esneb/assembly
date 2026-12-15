@@ -683,10 +683,10 @@ main.wide .topbar,main.wide .hero,main.wide .inspector,main.wide .part-rail{opac
   .brand-pill{padding:5px 8px 5px 12px}
   .spec-pill{padding:0 14px;font-size:13px;min-height:38px}
   .icon-pill{width:38px;height:38px}
-  .tools{padding:4px 6px;gap:4px}
-  .tools button{width:40px;min-height:40px;flex:none}
+  .tools{padding:4px 5px;gap:2px}
+  .tools button{width:38px;min-height:38px;flex:none}
   .tools .sep{display:none}
-  #snap,#out,#in,#percent,#dims-toggle,#pins-toggle{display:none}
+  #snap,#out,#in,#percent,#dims-toggle{display:none}
 }
 
 @media(prefers-reduced-motion:reduce){
