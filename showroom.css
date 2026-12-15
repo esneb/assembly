@@ -1,0 +1,41 @@
+@font-face{font-family:Kanit;src:url(Kanit-Regular.ttf);font-display:swap}@font-face{font-family:Kanit;src:url(Kanit-SemiBold.ttf);font-weight:600 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#090b0f;color:#f7f8fa;font:16px Kanit,Arial,sans-serif;--accent:#ff792e;--pad:5vw}
+main{min-height:600px;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 76% 43%,#394454 0,#171c24 32%,transparent 61%),linear-gradient(135deg,#15181e,#080a0e 65%)}
+header,footer,.brand,button,.eyebrow,.tools,.guide,#tour{display:flex;align-items:center}
+header,footer{margin:0 var(--pad);justify-content:space-between;position:relative;z-index:2}
+header{padding:17px 0;border-bottom:1px solid #ffffff21}.brand{font:bold 17px Arial;letter-spacing:2.5px}.brand i{background:var(--accent);width:7px;height:19px;transform:skew(-28deg);margin-right:5px}.brand i:last-child{margin-right:16px}
+button{font:inherit;background:none;color:inherit;border:0;min-height:44px;justify-content:center;cursor:pointer;gap:10px;transition:background .2s,color .2s;touch-action:manipulation}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+button:hover,button[aria-pressed=true],button[aria-expanded=true]{color:var(--accent)}button:focus-visible{outline:2px solid var(--accent)}
+#menu{font-size:15px}#menu svg{width:18px}
+.layout{display:grid;grid-template-columns:36% 64%;flex:1;min-height:0}
+section{align-self:center;margin-left:var(--pad);z-index:1;pointer-events:none}section button{pointer-events:auto}
+.eyebrow{gap:14px;color:#b5becd;font-size:15px}
+#sku{font:bold 16px monospace;color:var(--accent);letter-spacing:2px;border-right:1px solid #ffffff40;padding-right:13px}
+h1{font-size:clamp(44px,5.45vw,104px);line-height:1.08;margin:24px 0 20px;letter-spacing:-.03em;font-weight:600}em{display:block;color:var(--accent);font-style:normal}
+#features{color:#d1d6dd;line-height:1.6;max-width:23em}
+.spec{background:var(--accent);color:#100d0b;border-radius:9px;padding:0 22px;min-height:52px;margin-top:32px;font-weight:600;gap:32px}.spec:hover{background:#ff9b58;color:black}
+.studio{position:relative;min-height:0;isolation:isolate}.studio:before{content:"";position:absolute;inset:0;background:radial-gradient(#b4c8dd30 1px,transparent 1.5px) 50% 50%/24px 24px;mask-image:radial-gradient(ellipse,#000 8%,transparent 69%)}
+#stage{position:absolute;inset:0 0 80px;cursor:grab;touch-action:none;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}#stage:active{cursor:grabbing}canvas{width:100%;height:100%;display:block}#msg{position:absolute;inset:44% 5% auto;text-align:center;z-index:1;color:#ffb77a}
+.ring{position:absolute;top:63%;left:50%;width:min(90%,82vh);aspect-ratio:4.8;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 25px #ff691423,inset 0 -2px 0 #ff742eb3,0 0 0 1px #ffffff20;background:radial-gradient(ellipse,#000c 20%,#02030355 55%,transparent 70%);transition:opacity .35s}
+.ring div{position:absolute;inset:-9%;border-radius:50%;border:1px solid #ffffff18}.studio.closeup .ring{opacity:0}
+.tools{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);border:1px solid #ffffff24;background:#101318ef;padding:4px;border-radius:16px;box-shadow:0 8px 24px #0003}
+.tools button{width:46px;border-radius:10px}.tools button:hover,.tools button[aria-pressed=true]{background:#ffffff0d}.tools span{height:21px;width:1px;background:#ffffff29;margin:0 4px}output{font:14px monospace;min-width:46px;text-align:center}
+#views{position:absolute;bottom:110%;right:0;width:150px;padding:6px;background:#212630;border-radius:14px;box-shadow:0 8px 36px #0007}#views button{width:100%}
+footer{border-top:1px solid #ffffff24;padding:22px 0 28px;gap:14px}.guide{align-items:flex-start;flex-direction:column}.guide b{font-size:19px;font-weight:600}.guide span{color:#b4bfcb;font-size:15px}
+#tour{gap:8px}#tour button{padding:0 17px;font-size:15px;background:#ffffff08;border:1px solid #ffffff21;border-radius:10px;white-space:nowrap}#tour button[aria-pressed=true]{border-color:var(--accent);background:#ff7a2012}
+#pin{position:absolute;z-index:2;border-radius:50%;width:26px;height:26px;border:2px solid #ff7019;box-shadow:0 0 0 2px #0006;transform:translate(-50%,-50%);pointer-events:none}#pin:before,#pin:after{content:"";position:absolute;inset:6px;border-radius:50%;background:white;box-shadow:0 0 0 2px #ff7019}#pin:after{inset:0;background:none;animation:pulse 1.6s infinite}@keyframes pulse{to{transform:scale(2.3);opacity:0}}
+main.wide header,main.wide section,main.wide footer{display:none}main.wide .layout{display:flex}main.wide .studio{width:100%}
+@media(max-width:950px){#tour button{padding:0 10px}.layout{grid-template-columns:38% 62%}.eyebrow{gap:8px;font-size:14px}#features{font-size:15px}}
+@media(max-width:780px) and (orientation:portrait){
+main{position:relative;min-height:620px;background:radial-gradient(ellipse at 55% 45%,#353d49,#13171e 48%,#090b0f 77%)}header{padding:10px 0}.brand{letter-spacing:1.1px;font-size:14px}.brand i{height:16px;width:5px;margin-right:3px}.brand i:last-child{margin-right:9px}#menu{font-size:14px;gap:6px;padding:0}
+.layout{display:flex;flex-direction:column}section{width:90%;margin:15px 0 0;position:static}.eyebrow{font-size:14px}#sku{font-size:14px}h1{font-size:clamp(26px,8vw,48px);margin:7px 0;line-height:1.2}em{display:inline}
+#features{font-size:14px;max-width:100%}.spec{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:5%;margin:0;width:90%;min-height:46px;gap:12px;z-index:6}
+.studio{flex:1}#stage{bottom:64px}.ring{top:57%;width:89%}.tools{bottom:6px;padding:2px}.tools button{width:clamp(35px,11vw,46px)}.tools span{margin:0 1px}
+footer{display:block;z-index:0;border:none;padding:6px 0 calc(57px + max(14px,env(safe-area-inset-bottom)))}.guide{align-items:center;gap:0;margin-bottom:10px}.guide b{font-size:16px}.guide span{font-size:14px}#tour{gap:5px;justify-content:center}#tour button{padding:0 4px;flex:auto;font-size:clamp(12px,3.45vw,16px)}
+}
+@media(max-height:650px) and (orientation:landscape){main{min-height:350px}header{padding:0}footer{padding:6px 0}.guide b{display:none}.guide span{font-size:13px}#tour button{font-size:13px;padding:0 6px}h1{font-size:36px;margin:8px 0}.spec{margin-top:12px;min-height:42px}.tools{bottom:0;padding:0}.tools button{width:38px}#stage{bottom:44px}}
+
+@media(max-width:780px) and (orientation:portrait){#tour button{padding:0 3px}#tour{gap:4px}.brand{white-space:nowrap}#menu{white-space:nowrap}}
+@media(min-width:781px) and (max-width:960px){.eyebrow{font-size:13px}.guide span{font-size:14px}}
+@media(max-width:680px) and (orientation:landscape){footer .guide{display:none}#tour{margin:auto}#features{font-size:13px}.eyebrow span{display:none}h1{font-size:30px}}
