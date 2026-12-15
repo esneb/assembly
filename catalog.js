@@ -5,7 +5,7 @@
   const title = [item.code,item.title,item.level].join(' ').trim()
   document.title = title+' | PT ROBOTICS'
   find('#stage').dataset.model = item.model
-  window.product=item; find('#family').textContent=item.category; find('#mainTitle').textContent=item.shortTitle||item.title
+  window.product=item; find('#family').textContent=item.competition||item.category; find('#mainTitle').textContent=item.shortTitle||item.title
   find('h1 em').textContent=item.level
   find('#sku').textContent=item.code
   find('#features').textContent=item.highlights
