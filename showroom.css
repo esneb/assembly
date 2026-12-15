@@ -555,34 +555,27 @@ main.arena-on:not(.inspecting):not(.wide) .arena-hud{opacity:1;transform:transla
 .cube-dots .c-b{background:#2563eb}
 .cube-dots .c-y{background:#eab308}
 
-.hud-actions{display:flex;gap:7px}
+.hud-actions{display:grid;grid-template-columns:1fr 1fr 44px 44px;gap:7px}
 .hud-sw{
-  flex:1;
   min-height:42px;
   border-radius:11px;
   border:1px solid var(--border-strong);
   background:var(--glass-strong);
   color:var(--ink);
-  flex-direction:column;
-  gap:1px;
-  padding:4px 8px;
+  font:700 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
 }
-.hud-sw b{font:700 13px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace}
-.hud-sw small{font-size:10.5px;line-height:1;color:var(--muted)}
 .hud-sw:hover{border-color:var(--accent);color:var(--accent)}
 .hud-sw[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.hud-sw[aria-pressed=true] small{color:var(--bg);opacity:.72}
-.hud-btn{
-  padding:0 13px;
+.hud-icon{
+  width:44px;
   min-height:42px;
   border-radius:11px;
   border:1px solid var(--border-strong);
   background:var(--glass-strong);
-  color:var(--ink);
-  font-size:13px;
-  font-weight:500;
+  color:var(--ink-2);
 }
-.hud-btn:hover{border-color:var(--accent);color:var(--accent)}
+.hud-icon:hover{border-color:var(--accent);color:var(--accent)}
+.hud-stop:hover{border-color:#dc2626;background:rgba(220,38,38,.12);color:#dc2626}
 
 /* Toast Notification */
 #toast{

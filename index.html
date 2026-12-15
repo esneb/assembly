@@ -11,8 +11,8 @@
   <meta property="og:title" content="PT ROBOTICS • หุ่นยนต์กู้ภัยระดับสูง SPT010">
   <meta property="og:image" content="https://esneb.github.io/assembly/cover.jpg?v=SPT010-2">
   <meta property="og:description" content="สำรวจหุ่นยนต์กู้ภัยแบบ 3D และเลือกดูชิ้นส่วนแบบใกล้ ๆ">
-  <link rel="stylesheet" href="showroom.css?v=31">
-  <link rel="stylesheet" href="catalog.css?v=31">
+  <link rel="stylesheet" href="showroom.css?v=34">
+  <link rel="stylesheet" href="catalog.css?v=34">
 </head>
 <body>
 <main>
@@ -143,13 +143,14 @@
     </div>
 
     <div class="hud-actions">
-      <button id="btn-swa" class="hud-sw" type="button" aria-pressed="false" title="Mode 0: กฎมือซ้าย (Step 1: spin -90°)">
-        <b>SWA</b><small>Mode 0</small>
+      <button id="btn-swa" class="hud-sw" type="button" aria-pressed="false" aria-label="Mode A (Left-Hand)" title="A · Mode 0 (Left-Hand)">A</button>
+      <button id="btn-swb" class="hud-sw" type="button" aria-pressed="false" aria-label="Mode B (Right-Hand)" title="B · Mode 1 (Right-Hand)">B</button>
+      <button id="arena-stop" class="hud-icon hud-stop" type="button" aria-label="หยุดหุ่นยนต์" title="Stop">
+        <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg>
       </button>
-      <button id="btn-swb" class="hud-sw" type="button" aria-pressed="false" title="Mode 1: กฎมือขวา (Step 1: spin +90°)">
-        <b>SWB</b><small>Mode 1</small>
+      <button id="arena-reset" class="hud-icon" type="button" aria-label="รีเซ็ตกลับจุด START" title="Reset (R)">
+        <svg viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 0 6M4 3v6h6"/></svg>
       </button>
-      <button id="arena-reset" class="hud-btn" type="button" title="รีเซ็ตหุ่นกลับจุด START (R)">Reset</button>
     </div>
   </aside>
 
@@ -266,6 +267,6 @@
 
 <script src="products.js?v=17"></script>
 <script src="catalog.js?v=17"></script>
-<script src="viewer.js?v=33"></script>
+<script src="viewer.js?v=34"></script>
 </body>
 </html>
