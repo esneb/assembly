@@ -48,6 +48,7 @@ html,body{
   text-rendering:optimizeLegibility;
   overscroll-behavior:none;
   overflow:hidden;
+  touch-action:manipulation;
 }
 
 main{
