@@ -8,7 +8,8 @@
   find('#stage').dataset.model = item.model
   window.product = item
 
-  find('#family').textContent = item.competition || item.category
+  const fam = find('#family')
+  if (fam) fam.textContent = item.competition || item.category
   find('#mainTitle').textContent = item.shortTitle || item.title
   find('h1 em').textContent = item.level
   find('#sku').textContent = item.code
