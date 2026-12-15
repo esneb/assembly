@@ -39,3 +39,8 @@ footer{display:block;z-index:0;border:none;padding:6px 0 calc(57px + max(14px,en
 @media(max-width:780px) and (orientation:portrait){#tour button{padding:0 3px}#tour{gap:4px}.brand{white-space:nowrap}#menu{white-space:nowrap}}
 @media(min-width:781px) and (max-width:960px){.eyebrow{font-size:13px}.guide span{font-size:14px}}
 @media(max-width:680px) and (orientation:landscape){footer .guide{display:none}#tour{margin:auto}#features{font-size:13px}.eyebrow span{display:none}h1{font-size:30px}}
+
+@media(max-width:1060px){#tour button{padding:0 7px;font-size:14px}#tour{gap:5px}}
+@media(max-width:780px) and (orientation:portrait){#tour{gap:4px}#tour button{padding:0 2px;font-size:clamp(11px,3.12vw,16px);min-height:44px}.guide span{text-align:center}}
+@media(max-width:355px) and (orientation:portrait){#tour{flex-wrap:wrap}#tour button{min-height:36px;flex:1 1 28%}}
+@media(max-width:780px) and (orientation:landscape){#tour button{padding:0 4px;font-size:12px}}
