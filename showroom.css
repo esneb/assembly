@@ -532,6 +532,7 @@ main.arena-on:not(.inspecting):not(.wide) .arena-hud{opacity:1;transform:transla
 #hud-status{font:600 11.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-2);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .hud-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.hud-rgb-cell{grid-column:1 / -1}
 .hud-cell{
   padding:9px 11px;
   border-radius:12px;
@@ -642,16 +643,26 @@ main.wide .topbar,main.wide .hero,main.wide .inspector,main.wide .part-rail{opac
 
   .arena-hud{
     top:auto;
-    bottom:124px;
+    bottom:72px;
     left:50%;
     transform:translate(-50%,12px);
-    width:min(420px,calc(100vw - 24px));
-    padding:11px 13px;
-    border-radius:18px;
+    width:min(420px,calc(100vw - 20px));
+    padding:8px 10px;
+    border-radius:16px;
   }
   main.arena-on:not(.inspecting):not(.wide) .arena-hud{transform:translate(-50%,0)}
-  .hud-grid{gap:6px;margin-bottom:9px}
-  .hud-cell{padding:6px 9px}
+  main.arena-on .part-rail{display:none}
+  .hud-head{margin-bottom:7px;gap:6px}
+  .hud-badge{font-size:9.5px;padding:3px 6px}
+  #hud-status{font-size:10.5px}
+  .hud-grid{grid-template-columns:auto 1fr auto;gap:5px;margin-bottom:7px}
+  .hud-rgb-cell{grid-column:auto}
+  .hud-cell{padding:5px 8px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+  .hud-cell small{display:none}
+  .hud-cell b{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ls-dots,.cube-dots{gap:4px}
+  .ls-dots i,.cube-dots i{width:9px;height:9px}
+  .hud-sw,.hud-icon{min-height:36px;border-radius:9px;font-size:13.5px}
   .insp-top{margin-bottom:6px}
   .insp-track{margin-bottom:9px}
   #insp-title{font-size:16.5px;margin-bottom:2px}
